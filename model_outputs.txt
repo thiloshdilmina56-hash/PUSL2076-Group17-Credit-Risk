@@ -1,0 +1,124 @@
+=== LOGISTIC REGRESSION ===
+
+Call:
+glm(formula = default_status ~ ., family = binomial(), data = train_set)
+
+Coefficients:
+                             Estimate Std. Error z value Pr(>|z|)    
+(Intercept)                -4.097e+00  1.954e-01 -20.967  < 2e-16 ***
+person_age                 -5.257e-03  6.687e-03  -0.786 0.431751    
+person_income               2.094e-06  4.803e-07   4.361 1.30e-05 ***
+person_home_ownershipOTHER  5.308e-01  3.157e-01   1.681 0.092671 .  
+person_home_ownershipOWN   -1.581e+00  1.122e-01 -14.091  < 2e-16 ***
+person_home_ownershipRENT   8.793e-01  4.573e-02  19.229  < 2e-16 ***
+person_emp_length          -1.577e-02  5.517e-03  -2.859 0.004248 ** 
+loan_intentEDUCATION       -8.982e-01  6.387e-02 -14.062  < 2e-16 ***
+loan_intentHOMEIMPROVEMENT  4.162e-02  7.083e-02   0.588 0.556831    
+loan_intentMEDICAL         -4.630e-01  6.255e-02  -7.402 1.34e-13 ***
+loan_intentPERSONAL        -6.699e-01  6.519e-02 -10.276  < 2e-16 ***
+loan_intentVENTURE         -1.175e+00  6.969e-02 -16.853  < 2e-16 ***
+loan_gradeB                 2.143e-01  7.207e-02   2.974 0.002943 ** 
+loan_gradeC                 3.922e-01  1.021e-01   3.842 0.000122 ***
+loan_gradeD                 2.417e+00  1.251e-01  19.313  < 2e-16 ***
+loan_gradeE                 2.639e+00  1.635e-01  16.142  < 2e-16 ***
+loan_gradeF                 2.873e+00  2.427e-01  11.837  < 2e-16 ***
+loan_gradeG                 6.511e+00  1.040e+00   6.261 3.82e-10 ***
+loan_amnt                  -1.256e-04  5.051e-06 -24.864  < 2e-16 ***
+loan_int_rate               6.685e-02  1.458e-02   4.586 4.51e-06 ***
+loan_percent_income        -8.598e+01  5.266e+00 -16.327  < 2e-16 ***
+cb_person_default_on_fileY  1.689e-02  5.665e-02   0.298 0.765549    
+cb_person_cred_hist_length  3.435e-03  1.014e-02   0.339 0.734761    
+loan_to_income_ratio        1.000e+02  5.303e+00  18.859  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 27239  on 25927  degrees of freedom
+Residual deviance: 17229  on 25904  degrees of freedom
+AIC: 17277
+
+Number of Fisher Scoring iterations: 6
+
+Confusion Matrix and Statistics
+
+          Reference
+Prediction   No  Yes
+       No  4842  601
+       Yes  222  816
+                                         
+               Accuracy : 0.873          
+                 95% CI : (0.8647, 0.881)
+    No Information Rate : 0.7814         
+    P-Value [Acc > NIR] : < 2.2e-16      
+                                         
+                  Kappa : 0.5887         
+                                         
+ Mcnemar's Test P-Value : < 2.2e-16      
+                                         
+            Sensitivity : 0.5759         
+            Specificity : 0.9562         
+         Pos Pred Value : 0.7861         
+         Neg Pred Value : 0.8896         
+             Prevalence : 0.2186         
+         Detection Rate : 0.1259         
+   Detection Prevalence : 0.1602         
+      Balanced Accuracy : 0.7660         
+                                         
+       'Positive' Class : Yes            
+                                         
+Logistic AUC: 0.8846 
+
+=== DECISION TREE ===
+n= 25928 
+
+node), split, n, loss, yval, (yprob)
+      * denotes terminal node
+
+ 1) root 25928 5671 No (0.78127893 0.21872107)  
+   2) loan_to_income_ratio< 0.3050046 22850 3498 No (0.84691466 0.15308534)  
+     4) loan_grade=A,B,C 19581 1659 No (0.91527501 0.08472499)  
+       8) person_income>=19996 19107 1329 No (0.93044434 0.06955566) *
+       9) person_income< 19996 474  144 Yes (0.30379747 0.69620253)  
+        18) loan_percent_income< 0.155 177   33 No (0.81355932 0.18644068) *
+        19) loan_percent_income>=0.155 297    0 Yes (0.00000000 1.00000000) *
+     5) loan_grade=D,E,F,G 3269 1430 Yes (0.43744264 0.56255736)  
+      10) loan_intent=EDUCATION,HOMEIMPROVEMENT,PERSONAL,VENTURE 2185  855 No (0.60869565 0.39130435)  
+        20) person_emp_length>=2.5 1372  273 No (0.80102041 0.19897959) *
+        21) person_emp_length< 2.5 813  231 Yes (0.28413284 0.71586716)  
+          42) person_home_ownership=MORTGAGE,OTHER,OWN 284   53 No (0.81338028 0.18661972) *
+          43) person_home_ownership=RENT 529    0 Yes (0.00000000 1.00000000) *
+      11) loan_intent=DEBTCONSOLIDATION,MEDICAL 1084  100 Yes (0.09225092 0.90774908) *
+   3) loan_to_income_ratio>=0.3050046 3078  905 Yes (0.29402209 0.70597791)  
+     6) person_home_ownership=MORTGAGE,OWN 1185  280 No (0.76371308 0.23628692)  
+      12) person_income>=19900 1121  216 No (0.80731490 0.19268510) *
+      13) person_income< 19900 64    0 Yes (0.00000000 1.00000000) *
+     7) person_home_ownership=OTHER,RENT 1893    0 Yes (0.00000000 1.00000000) *
+Confusion Matrix and Statistics
+
+          Reference
+Prediction   No  Yes
+       No  5044  478
+       Yes   20  939
+                                          
+               Accuracy : 0.9232          
+                 95% CI : (0.9164, 0.9295)
+    No Information Rate : 0.7814          
+    P-Value [Acc > NIR] : < 2.2e-16       
+                                          
+                  Kappa : 0.7455          
+                                          
+ Mcnemar's Test P-Value : < 2.2e-16       
+                                          
+            Sensitivity : 0.6627          
+            Specificity : 0.9961          
+         Pos Pred Value : 0.9791          
+         Neg Pred Value : 0.9134          
+             Prevalence : 0.2186          
+         Detection Rate : 0.1449          
+   Detection Prevalence : 0.1480          
+      Balanced Accuracy : 0.8294          
+                                          
+       'Positive' Class : Yes             
+                                          
+Decision Tree AUC: 0.8632 
